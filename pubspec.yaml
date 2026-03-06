@@ -1,0 +1,58 @@
+name: chat_assessment
+description: Flutter Chat Assessment - Hiring Demo Project
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI & Media
+  cached_network_image: ^3.4.1
+  video_player: ^2.9.2
+  audioplayers: ^6.1.0
+  url_launcher: ^6.3.1
+
+  # State & Data
+  flutter_bloc: ^9.1.0
+  equatable: ^2.0.7
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Models
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.8.1
+
+  # Utils
+  uuid: ^4.5.1
+  intl: ^0.20.2
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.13
+  freezed: ^2.4.7
+  json_serializable: ^6.8.0
+
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/images/logo.png
+  android: true
+  ios: true
+  web: false
+
+  android_12:
+    color: "#FFFFFF"
+    image: assets/images/logo.png
