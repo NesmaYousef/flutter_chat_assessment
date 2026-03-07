@@ -42,7 +42,7 @@ class MessageListView extends StatelessWidget {
           error: (message) => Center(
               child: Text('Error: $message',
                   style: const TextStyle(color: Colors.white))),
-          loaded: (messages, isAtBottom, unreadCount) => messages.isEmpty
+          loaded: (messages, participants, isAtBottom, unreadCount) => messages.isEmpty
               ? const Center(
                   child: Text('No messages yet.',
                       style: TextStyle(color: Colors.black)))

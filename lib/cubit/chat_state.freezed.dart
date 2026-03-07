@@ -20,8 +20,8 @@ mixin _$ChatState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)
+    required TResult Function(List<ChatMessage> messages,
+            List<Sender> participants, bool isAtBottom, int unreadCount)
         loaded,
     required TResult Function(String message) error,
   }) =>
@@ -30,8 +30,8 @@ mixin _$ChatState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult? Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult? Function(String message)? error,
   }) =>
@@ -40,8 +40,8 @@ mixin _$ChatState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -131,8 +131,8 @@ class _$ChatInitialImpl implements ChatInitial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)
+    required TResult Function(List<ChatMessage> messages,
+            List<Sender> participants, bool isAtBottom, int unreadCount)
         loaded,
     required TResult Function(String message) error,
   }) {
@@ -144,8 +144,8 @@ class _$ChatInitialImpl implements ChatInitial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult? Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult? Function(String message)? error,
   }) {
@@ -157,8 +157,8 @@ class _$ChatInitialImpl implements ChatInitial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -251,8 +251,8 @@ class _$ChatLoadingImpl implements ChatLoading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)
+    required TResult Function(List<ChatMessage> messages,
+            List<Sender> participants, bool isAtBottom, int unreadCount)
         loaded,
     required TResult Function(String message) error,
   }) {
@@ -264,8 +264,8 @@ class _$ChatLoadingImpl implements ChatLoading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult? Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult? Function(String message)? error,
   }) {
@@ -277,8 +277,8 @@ class _$ChatLoadingImpl implements ChatLoading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -337,7 +337,11 @@ abstract class _$$ChatLoadedImplCopyWith<$Res> {
           _$ChatLoadedImpl value, $Res Function(_$ChatLoadedImpl) then) =
       __$$ChatLoadedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({List<ChatMessage> messages, bool isAtBottom, int unreadCount});
+  $Res call(
+      {List<ChatMessage> messages,
+      List<Sender> participants,
+      bool isAtBottom,
+      int unreadCount});
 }
 
 /// @nodoc
@@ -352,6 +356,7 @@ class __$$ChatLoadedImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? messages = null,
+    Object? participants = null,
     Object? isAtBottom = null,
     Object? unreadCount = null,
   }) {
@@ -360,6 +365,10 @@ class __$$ChatLoadedImplCopyWithImpl<$Res>
           ? _value._messages
           : messages // ignore: cast_nullable_to_non_nullable
               as List<ChatMessage>,
+      participants: null == participants
+          ? _value._participants
+          : participants // ignore: cast_nullable_to_non_nullable
+              as List<Sender>,
       isAtBottom: null == isAtBottom
           ? _value.isAtBottom
           : isAtBottom // ignore: cast_nullable_to_non_nullable
@@ -377,9 +386,11 @@ class __$$ChatLoadedImplCopyWithImpl<$Res>
 class _$ChatLoadedImpl implements ChatLoaded {
   const _$ChatLoadedImpl(
       {required final List<ChatMessage> messages,
+      final List<Sender> participants = const [],
       this.isAtBottom = true,
       this.unreadCount = 0})
-      : _messages = messages;
+      : _messages = messages,
+        _participants = participants;
 
   final List<ChatMessage> _messages;
   @override
@@ -387,6 +398,15 @@ class _$ChatLoadedImpl implements ChatLoaded {
     if (_messages is EqualUnmodifiableListView) return _messages;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_messages);
+  }
+
+  final List<Sender> _participants;
+  @override
+  @JsonKey()
+  List<Sender> get participants {
+    if (_participants is EqualUnmodifiableListView) return _participants;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_participants);
   }
 
   @override
@@ -398,7 +418,7 @@ class _$ChatLoadedImpl implements ChatLoaded {
 
   @override
   String toString() {
-    return 'ChatState.loaded(messages: $messages, isAtBottom: $isAtBottom, unreadCount: $unreadCount)';
+    return 'ChatState.loaded(messages: $messages, participants: $participants, isAtBottom: $isAtBottom, unreadCount: $unreadCount)';
   }
 
   @override
@@ -407,6 +427,8 @@ class _$ChatLoadedImpl implements ChatLoaded {
         (other.runtimeType == runtimeType &&
             other is _$ChatLoadedImpl &&
             const DeepCollectionEquality().equals(other._messages, _messages) &&
+            const DeepCollectionEquality()
+                .equals(other._participants, _participants) &&
             (identical(other.isAtBottom, isAtBottom) ||
                 other.isAtBottom == isAtBottom) &&
             (identical(other.unreadCount, unreadCount) ||
@@ -414,8 +436,12 @@ class _$ChatLoadedImpl implements ChatLoaded {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType,
-      const DeepCollectionEquality().hash(_messages), isAtBottom, unreadCount);
+  int get hashCode => Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_messages),
+      const DeepCollectionEquality().hash(_participants),
+      isAtBottom,
+      unreadCount);
 
   @JsonKey(ignore: true)
   @override
@@ -428,12 +454,12 @@ class _$ChatLoadedImpl implements ChatLoaded {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)
+    required TResult Function(List<ChatMessage> messages,
+            List<Sender> participants, bool isAtBottom, int unreadCount)
         loaded,
     required TResult Function(String message) error,
   }) {
-    return loaded(messages, isAtBottom, unreadCount);
+    return loaded(messages, participants, isAtBottom, unreadCount);
   }
 
   @override
@@ -441,12 +467,12 @@ class _$ChatLoadedImpl implements ChatLoaded {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult? Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult? Function(String message)? error,
   }) {
-    return loaded?.call(messages, isAtBottom, unreadCount);
+    return loaded?.call(messages, participants, isAtBottom, unreadCount);
   }
 
   @override
@@ -454,14 +480,14 @@ class _$ChatLoadedImpl implements ChatLoaded {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (loaded != null) {
-      return loaded(messages, isAtBottom, unreadCount);
+      return loaded(messages, participants, isAtBottom, unreadCount);
     }
     return orElse();
   }
@@ -507,10 +533,12 @@ class _$ChatLoadedImpl implements ChatLoaded {
 abstract class ChatLoaded implements ChatState {
   const factory ChatLoaded(
       {required final List<ChatMessage> messages,
+      final List<Sender> participants,
       final bool isAtBottom,
       final int unreadCount}) = _$ChatLoadedImpl;
 
   List<ChatMessage> get messages;
+  List<Sender> get participants;
   bool get isAtBottom;
   int get unreadCount;
   @JsonKey(ignore: true)
@@ -584,8 +612,8 @@ class _$ChatErrorImpl implements ChatError {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)
+    required TResult Function(List<ChatMessage> messages,
+            List<Sender> participants, bool isAtBottom, int unreadCount)
         loaded,
     required TResult Function(String message) error,
   }) {
@@ -597,8 +625,8 @@ class _$ChatErrorImpl implements ChatError {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult? Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult? Function(String message)? error,
   }) {
@@ -610,8 +638,8 @@ class _$ChatErrorImpl implements ChatError {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            List<ChatMessage> messages, bool isAtBottom, int unreadCount)?
+    TResult Function(List<ChatMessage> messages, List<Sender> participants,
+            bool isAtBottom, int unreadCount)?
         loaded,
     TResult Function(String message)? error,
     required TResult orElse(),

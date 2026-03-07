@@ -14,7 +14,7 @@ class ScrollToBottomFab extends StatelessWidget {
     return BlocBuilder<ChatCubit, ChatState>(
       builder: (context, state) {
         final unreadCount = state.maybeWhen(
-          loaded: (_, __, count) => count,
+          loaded: (_, __, ___, count) => count,
           orElse: () => 0,
         );
 

@@ -21,11 +21,25 @@ class ChatCubit extends Cubit<ChatState> {
         _producer = producer,
         super(const ChatState.initial());
 
+  List<Sender> _extractParticipants(List<ChatMessage> messages) {
+    final seen = <String>{};
+    final participants = <Sender>[];
+    for (final msg in messages) {
+      if (seen.add(msg.sender.id)) {
+        participants.add(msg.sender);
+      }
+    }
+    return participants;
+  }
+
   Future<void> initChat() async {
     emit(const ChatState.loading());
     try {
       final initialMessages = await _repository.getMessages(limit: 100);
-      emit(ChatState.loaded(messages: initialMessages));
+      emit(ChatState.loaded(
+        messages: initialMessages,
+        participants: _extractParticipants(initialMessages),
+      ));
 
       _messageSub = _producer.messageStream.listen(_handleNewMessage);
       _reactionSub = _producer.reactionStream.listen(_handleNewReaction);
@@ -44,8 +58,15 @@ class ChatCubit extends Cubit<ChatState> {
       final newUnreadCount =
           currentState.isAtBottom ? 0 : currentState.unreadCount + 1;
 
+      // Update participants if this is a new sender
+      var participants = currentState.participants;
+      if (!participants.any((s) => s.id == message.sender.id)) {
+        participants = [...participants, message.sender];
+      }
+
       emit(currentState.copyWith(
         messages: updatedMessages,
+        participants: participants,
         unreadCount: newUnreadCount,
       ));
 

@@ -9,6 +9,7 @@ class ChatState with _$ChatState {
   const factory ChatState.loading() = ChatLoading;
   const factory ChatState.loaded({
     required List<ChatMessage> messages,
+    @Default([]) List<Sender> participants,
     @Default(true) bool isAtBottom,
     @Default(0) int unreadCount,
   }) = ChatLoaded;
